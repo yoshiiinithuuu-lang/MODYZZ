@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MODYZZZ | මාස 05 නිමේශයක්</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        sinhala: ['"Noto Sans Sinhala"', '"Poppins"', 'sans-serif'],
+                        sans: ['"Poppins"', '"Noto Sans Sinhala"', 'sans-serif'],
+                    },
+                    colors: {
+                        velvet: {
+                            950: '#0d060a',
+                            900: '#170a11',
+                            800: '#24101b',
+                            700: '#381629',
+                        },
+                        rosegold: {
+                            300: '#f7c6d0',
+                            400: '#f09bb0',
+                            500: '#e26a8b',
+                            600: '#c74b6d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #2d1121 0%, #14080e 55%, #090407 100%);
+            color: #fceef2;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 22px rgba(240, 155, 176, 0.55), 0 0 45px rgba(226, 106, 139, 0.35);
+        }
+
+        .ultra-shine-text {
+            text-shadow:
+                0 0 12px rgba(255, 255, 255, 0.95),
+                0 0 28px rgba(247, 198, 208, 0.95),
+                0 0 55px rgba(240, 155, 176, 0.85),
+                0 0 90px rgba(226, 106, 139, 0.75);
+        }
+
+        @keyframes shineSweep {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .shine-sweep {
+            background-size: 200% auto;
+            animation: shineSweep 2.6s linear infinite;
+        }
+
+        .glass-card {
+            background: rgba(36, 16, 27, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(247, 198, 208, 0.16);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(240, 155, 176, 0.4);
+            box-shadow: 0 14px 36px rgba(226, 106, 139, 0.18);
+        }
+
+        .floating-hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -30px;
+            color: rgba(240, 155, 176, 0.22);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) scale(1.25) rotate(25deg); opacity: 0; }
+        }
+
+        @keyframes pulseSlow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        .animate-pulse-slow { animation: pulseSlow 3s ease-in-out infinite; }
+
+        .fade-out {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartBurstPop {
+            0% { transform: scale(0.35); opacity: 0.2; filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5)); }
+            55% { transform: scale(1.75); opacity: 1; filter: drop-shadow(0 0 45px rgba(255, 255, 255, 0.95)); }
+            100% { transform: scale(3.4); opacity: 0; filter: drop-shadow(0 0 90px rgba(240, 155, 176, 1)); }
+        }
+
+        .heart-burst-anim {
+            animation: heartBurstPop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes arrowFlyUp {
+            0% { transform: translate(-50%, 135px) scale(0.85) rotate(-45deg); opacity: 1; }
+            65% { transform: translate(-50%, -145px) scale(1.2) rotate(-45deg); opacity: 1; }
+            100% { transform: translate(-50%, -185px) scale(1.35) rotate(-45deg); opacity: 0; }
+        }
+
+        .arrow-fly-anim {
+            animation: arrowFlyUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bulletFlyUp {
+            0% { transform: translate(-50%, 110px) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -150px) scale(1.25); opacity: 0; }
+        }
+
+        .bullet-fly-anim {
+            animation: bulletFlyUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes demonHitShake {
+            0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+            25% { transform: translateX(-12px) scale(1.08); filter: brightness(2.2) drop-shadow(0 0 28px rgba(255, 255, 255, 0.95)); }
+            50% { transform: translateX(12px) scale(0.95); filter: brightness(1.8) drop-shadow(0 0 32px rgba(255, 60, 120, 0.95)); }
+            75% { transform: translateX(-8px) scale(1.05); filter: brightness(1.5); }
+        }
+
+        .demon-hit-anim {
+            animation: demonHitShake 0.28s ease-in-out;
+        }
+
+        @keyframes demonDeathBurst {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 25px rgba(255, 60, 120, 0.95)); }
+            35% { transform: scale(1.35) rotate(16deg); opacity: 1; filter: drop-shadow(0 0 55px rgba(255, 255, 255, 1)); }
+            100% { transform: scale(0.15) rotate(120deg) translateY(-60px); opacity: 0; filter: blur(6px); }
+        }
+
+        .demon-death-anim {
+            animation: demonDeathBurst 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #14080e; }
+        ::-webkit-scrollbar-thumb { background: #522038; border-radius: 999px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosegold-500/40 selection:text-white">
+
+    <div id="heartsContainer" class="floating-hearts-bg"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-full glass-card border border-rosegold-400/50 text-sm text-rosegold-300 shadow-xl transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] flex items-center gap-2">
+        <i class="fa-solid fa-heart text-rosegold-400"></i>
+        <span id="toastMessage">Saved!</span>
+    </div>
+
+    <!-- 0. YOSHI__X Intro (10s) -->
+    <section id="yoshiIntro" class="fixed inset-0 z-[101] flex flex-col items-center justify-center bg-[#060205] text-center px-6 transition-opacity duration-700 overflow-hidden">
+        <div class="relative flex flex-col items-center">
+            <div class="w-80 h-80 rounded-full bg-rosegold-400/35 blur-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none animate-pulse"></div>
+            <p class="text-[11px] uppercase tracking-[0.5em] text-amber-200/95 mb-3 relative z-10 font-bold">✨ PRESENTED BY ✨</p>
+            <h1 class="font-display text-5xl sm:text-7xl font-bold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-white to-rosegold-200 ultra-shine-text shine-sweep relative z-10">
+                YOSHI__X
+            </h1>
+            <div class="w-56 h-1.5 bg-white/15 rounded-full overflow-hidden mt-8 relative z-10 border border-white/25">
+                <div id="yoshiIntroBar" class="h-full bg-gradient-to-r from-amber-300 via-white to-rosegold-400 w-0 transition-all duration-[10000ms] ease-linear"></div>
+            </div>
+            <button onclick="skipAllIntros()" class="mt-6 relative z-10 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-xs text-rosegold-200 tracking-wider uppercase transition">
+                Skip Intro →
+            </button>
+        </div>
+    </section>
+
+    <!-- 0.5. 31NIGHT AND 2027K NEW YEAR WITH HALAKI Intro (5s) -->
+    <section id="newYearIntro" class="fixed inset-0 z-[100] hidden flex-col items-center justify-center bg-[#09030b] text-center px-6 transition-opacity duration-700 overflow-hidden opacity-0">
+        <div class="relative flex flex-col items-center max-w-lg">
+            <span class="text-4xl mb-4 animate-bounce">🎉✨</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[0.12em] leading-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-pink-200 ultra-shine-text shine-sweep">
+                31NIGHT AND 2027K NEW YEAR WITH HALAKI
+            </h2>
+            <div class="w-48 h-1 bg-white/15 rounded-full overflow-hidden mt-8 border border-amber-200/30">
+                <div id="newYearIntroBar" class="h-full bg-gradient-to-r from-amber-400 via-white to-rosegold-400 w-0 transition-all duration-[5000ms] ease-linear"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 0.75. Interactive Touch Heart & Romantic Dialogue Sequence -->
+    <section id="touchHeartStage" class="fixed inset-0 z-[95] hidden flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#240c1a] via-[#12060d] to-[#080306] overflow-hidden opacity-0 transition-opacity duration-700">
+        <div class="w-72 h-72 rounded-full bg-rosegold-500/20 blur-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+        <!-- Touch Icon Prompt -->
+        <div id="touchPromptBox" class="relative z-10 flex flex-col items-center max-w-sm">
+            <button id="touchHeartBtn" type="button" class="group relative w-28 h-28 rounded-full bg-gradient-to-br from-rosegold-500/30 to-rose-700/40 border-2 border-rosegold-300/60 flex items-center justify-center shadow-[0_0_40px_rgba(240,155,176,0.55)] hover:scale-105 active:scale-90 transition-all duration-300 mb-6">
+                <span class="absolute inset-0 rounded-full border border-rosegold-300/40 animate-ping"></span>
+                <i class="fa-solid fa-hand-pointer text-4xl text-white drop-shadow-[0_0_16px_rgba(255,255,255,0.9)]"></i>
+            </button>
+            <p class="font-sinhala text-lg sm:text-xl font-semibold text-rosegold-200 glow-text leading-relaxed">
+                ආ. හලකී. සුට්ටක්. මෙතන. ටච්. කරන්නකෝ. ඉටිම්. අලේ.
+            </p>
+            <span class="mt-3 text-[11px] uppercase tracking-[0.28em] text-rosegold-300/70">Tap the icon</span>
+        </div>
+
+        <!-- Bursting Heart Flash -->
+        <div id="burstHeartWrap" class="hidden fixed inset-0 z-20 items-center justify-center pointer-events-none">
+            <div class="w-80 h-80 rounded-full bg-white/40 blur-3xl absolute"></div>
+            <i id="burstHeartIcon" class="fa-solid fa-heart text-[130px] text-rose-400 relative z-10"></i>
+        </div>
+
+        <!-- Sequential Lines -->
+        <div id="dialogueSequenceBox" class="hidden relative z-10 flex-col items-center justify-center max-w-md min-h-[180px]">
+            <p id="dialogueLineText" class="font-sinhala text-2xl sm:text-3xl font-bold text-white ultra-shine-text leading-relaxed transition-all duration-500 opacity-0 translate-y-3"></p>
+            <p id="loveYouHalakiiText" class="hidden font-display text-4xl sm:text-5xl font-bold tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-white to-rosegold-200 ultra-shine-text shine-sweep mt-2">
+                LOVE. YOU. halakii.
+            </p>
+        </div>
+    </section>
+
+    <!-- 1. OPENING / SPLASH SCREEN -->
+    <section id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center bg-gradient-to-b from-[#2b0f1f] via-[#15080f] to-[#0a0407] overflow-hidden">
+        <img src="image_981d54.png" alt="Our Love" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none">
+        <div class="w-64 h-64 rounded-full bg-rosegold-500/15 blur-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center max-w-md w-full">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rosegold-400/20 to-rosegold-600/30 border border-rosegold-300/30 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(240,155,176,0.25)] animate-pulse-slow">
+                <i class="fa-solid fa-heart text-rosegold-300 text-2xl"></i>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-6xl font-bold tracking-[0.14em] text-white glow-text mb-3">MODYZZZ</h1>
+            <p class="font-sinhala text-xl sm:text-2xl font-medium text-rosegold-300 tracking-wide mb-4 drop-shadow">මාස 05 නිමේශයක්</p>
+
+            <div class="mb-4 px-4 py-3 rounded-2xl bg-white/5 border border-rosegold-300/20 backdrop-blur-md w-full">
+                <p class="font-display text-sm sm:text-base font-semibold tracking-[0.12em] text-white uppercase">YOSHITHA NITHUN</p>
+                <div class="flex items-center justify-center gap-2 my-1">
+                    <div class="h-[1px] w-8 bg-rosegold-300/40"></div>
+                    <i class="fa-solid fa-heart text-xs text-rosegold-400 animate-pulse"></i>
+                    <div class="h-[1px] w-8 bg-rosegold-300/40"></div>
+                </div>
+                <p class="font-display text-sm sm:text-base font-semibold tracking-[0.12em] text-white uppercase">RUWANTHIKA MADUMALI</p>
+            </div>
+
+            <div class="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rosegold-500/15 border border-rosegold-300/30 text-rosegold-200 text-xs font-medium tracking-[0.18em]">
+                <i class="fa-regular fa-calendar-heart text-rosegold-400"></i>
+                <span>2026 / 08 / 01</span>
+            </div>
+
+            <div class="mt-1 mb-8 px-4 py-1.5 rounded-full bg-white/5 border border-rosegold-300/25 backdrop-blur-md">
+                <span class="text-[11px] sm:text-xs font-medium tracking-[0.28em] text-rosegold-300/90 uppercase">MADE BY YOSHI</span>
+            </div>
+
+            <button id="openStoryBtn" class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white font-sinhala font-medium text-base shadow-[0_8px_28px_rgba(226,106,139,0.45)] hover:shadow-[0_12px_35px_rgba(240,155,176,0.65)] active:scale-95 transition-all duration-300 w-full sm:w-auto">
+                <span>Enter Our World</span>
+                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. MAIN APP DASHBOARD -->
+    <main id="mainApp" class="hidden relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pb-16 pt-4">
+        <header class="sticky top-3 z-30 glass-card rounded-2xl px-4 py-3 mb-6 flex items-center justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+                <span class="font-display text-lg sm:text-xl font-bold tracking-[0.12em] text-white leading-tight">MODYZZZ</span>
+                <span class="text-[9px] sm:text-[10px] tracking-[0.12em] text-rosegold-300/90 uppercase font-medium truncate">
+                    YOSHITHA NITHUN ❤️ RUWANTHIKA MADUMALI
+                </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="celebrateHeaderBtn" title="Send Hearts" class="p-2.5 rounded-xl bg-rosegold-500/15 hover:bg-rosegold-500/30 border border-rosegold-300/20 text-rosegold-300 active:scale-90 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+                <button id="openAddModalHeaderBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white text-xs sm:text-sm font-medium shadow-md active:scale-95 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden sm:inline">Memory</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Featured Photo -->
+        <section class="glass-card rounded-3xl overflow-hidden mb-5 border border-rosegold-300/25 relative group">
+            <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-black/40">
+                <img src="image_981d54.png" alt="Special Moment" onerror="this.onerror=null;this.src='https://placehold.co/800x450/24101b/f09bb0?text=MODYZZZ+Love';" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#14080e] via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                    <span class="font-sinhala text-xs sm:text-sm text-rosegold-200 drop-shadow">❤️ අහසටත් වඩා ආදරෙයි...</span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-rosegold-300/90 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm border border-rosegold-300/20">Forever</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Love Counter -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 mb-5 text-center relative overflow-hidden border border-rosegold-300/25">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rosegold-500/15 border border-rosegold-300/25 text-rosegold-300 text-[11px] font-medium tracking-widest uppercase mb-2">
+                <i class="fa-solid fa-heart text-rosegold-400"></i>
+                <span>Together Since 2026 / 08 / 01</span>
+            </span>
+            <h2 class="font-sinhala text-lg sm:text-xl font-semibold text-white mb-4">අපි එකට ගෙවපු ආදරණීය කාලය</h2>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+                <div class="bg-black/30 border border-rosegold-300/20 rounded-2xl py-3 px-1">
+                    <div id="loveDays" class="text-2xl sm:text-3xl font-bold text-rosegold-300 font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-200/70 mt-0.5">Days</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/20 rounded-2xl py-3 px-1">
+                    <div id="loveHours" class="text-2xl sm:text-3xl font-bold text-white font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-200/70 mt-0.5">Hours</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/20 rounded-2xl py-3 px-1">
+                    <div id="loveMinutes" class="text-2xl sm:text-3xl font-bold text-white font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-200/70 mt-0.5">Mins</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/20 rounded-2xl py-3 px-1">
+                    <div id="loveSeconds" class="text-2xl sm:text-3xl font-bold text-rosegold-400 font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-200/70 mt-0.5">Secs</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Year Countdown -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 mb-7 text-center relative overflow-hidden">
+            <span class="inline-block px-3 py-1 rounded-full bg-rosegold-500/15 border border-rosegold-300/25 text-rosegold-300 text-xs font-sinhala mb-3">
+                ✨ මාස 05 නිමේශයක් • 2026 → 2027
+            </span>
+            <h2 class="font-sinhala text-xl sm:text-2xl font-semibold text-white mb-1">Happy New Year &amp; 5 Months, My Love!</h2>
+            <p class="text-xs sm:text-sm text-rosegold-300/80 mb-5 font-sinhala">මේ අලුත් අවුරුද්දට තවත් තත්පර කිහිපයයි...</p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto mb-5">
+                <div class="bg-black/30 border border-rosegold-300/15 rounded-2xl py-3 px-1">
+                    <div id="cdDays" class="text-2xl sm:text-3xl font-bold text-white font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-300/70 mt-0.5">Days</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/15 rounded-2xl py-3 px-1">
+                    <div id="cdHours" class="text-2xl sm:text-3xl font-bold text-white font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-300/70 mt-0.5">Hours</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/15 rounded-2xl py-3 px-1">
+                    <div id="cdMinutes" class="text-2xl sm:text-3xl font-bold text-white font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-300/70 mt-0.5">Mins</div>
+                </div>
+                <div class="bg-black/30 border border-rosegold-300/15 rounded-2xl py-3 px-1">
+                    <div id="cdSeconds" class="text-2xl sm:text-3xl font-bold text-rosegold-300 font-display">00</div>
+                    <div class="text-[10px] uppercase tracking-widest text-rosegold-300/70 mt-0.5">Secs</div>
+                </div>
+            </div>
+            <button id="burstBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-rosegold-300/30 text-rosegold-200 text-xs sm:text-sm font-medium active:scale-95 transition">
+                <i class="fa-solid fa-heart text-rosegold-400"></i>
+                <span>Celebrate Our Moment</span>
+            </button>
+        </section>
+
+        <!-- Memories -->
+        <section class="mb-8">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <div>
+                    <h3 class="font-display text-2xl font-semibold text-white">Our Memories</h3>
+                    <p class="font-sinhala text-xs text-rosegold-300/75">අපේ ලස්සනම මතකයන් • 06 Moments</p>
+                </div>
+                <button id="openAddModalBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rosegold-500/20 hover:bg-rosegold-500/35 border border-rosegold-300/35 text-rosegold-200 text-xs font-medium active:scale-95 transition">
+                    <i class="fa-solid fa-camera"></i>
+                    <span>+ Add Memory</span>
+                </button>
+            </div>
+            <div id="memoriesContainer" class="space-y-5 relative before:content-[''] before:absolute before:top-4 before:bottom-4 before:left-4 sm:before:left-5 before:w-[2px] before:bg-gradient-to-b before:from-rosegold-400/50 before:via-rosegold-500/20 before:to-transparent"></div>
+        </section>
+
+        <!-- Love Letter -->
+        <section class="mb-10">
+            <div class="text-center mb-4">
+                <h3 class="font-display text-2xl font-semibold text-white">A Letter For You</h3>
+                <p class="font-sinhala text-xs text-rosegold-300/75">ඔයා වෙනුවෙන් පුංචි පණිවිඩයක් (Tap to open)</p>
+            </div>
+            <div id="envelopeCard" class="glass-card rounded-3xl p-5 sm:p-6 text-center cursor-pointer transition-all duration-300 hover:border-rosegold-300/40 relative overflow-hidden">
+                <div id="letterClosedView" class="py-6 flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rosegold-500 to-rosegold-600 flex items-center justify-center shadow-[0_0_25px_rgba(226,106,139,0.5)] mb-4 animate-pulse-slow">
+                        <i class="fa-solid fa-envelope-open-text text-white text-2xl"></i>
+                    </div>
+                    <p class="font-sinhala text-base text-rosegold-200 font-medium">ලියුම විවෘත කරන්න මෙතන ඔබන්න</p>
+                </div>
+                <div id="letterOpenView" class="hidden text-left fade-in-up">
+                    <div class="flex items-center justify-between border-b border-rosegold-300/20 pb-3 mb-4">
+                        <span class="font-display italic text-lg text-white">Dearest Ruwanthika,</span>
+                        <button id="editLetterBtn" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-rosegold-200 transition">Edit Letter</button>
+                    </div>
+                    <div id="letterDisplayText" class="font-sinhala text-sm sm:text-base leading-relaxed text-rosegold-100/95 whitespace-pre-line mb-5"></div>
+                    <div class="flex items-center justify-between pt-3 border-t border-rosegold-300/20">
+                        <span class="font-display italic text-rosegold-300 text-sm">— Yoshitha Nithun (Yoshi)</span>
+                        <button id="closeLetterBtn" class="text-xs text-rosegold-300/70 hover:text-white transition">Fold Letter</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Zone -->
+        <section class="mb-10">
+            <div class="text-center mb-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-300/30 text-amber-300 text-[11px] font-bold tracking-widest uppercase mb-1">
+                    🎮 GAMES ZONE
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white glow-text">
+                    ruvii allaganna yana bahubuuthayo
+                </h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="openArcheryGame()" class="glass-card glass-card-hover rounded-2xl p-4 text-left border border-amber-400/35 sm:col-span-2 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🔫 Gun Defense • HP 100 / -40 DMG • Top 3</span>
+                        <h4 class="font-sinhala text-base sm:text-lg font-bold text-white">🔫 යක්කු 4 දෙනාට වෙඩි තියමු!</h4>
+                        <p class="font-sinhala text-xs text-rosegold-200/80">කුමාරයා / කුමාරිය • PIPPI ISHARA, INNA POSHARA, LONNA POKU, NANDAGE PUTHA</p>
+                    </div>
+                    <span class="text-2xl">🔫</span>
+                </button>
+                <button onclick="openSimpleGame('loku')" class="glass-card glass-card-hover rounded-2xl p-4 text-left border border-emerald-400/30 flex items-center justify-between gap-2">
+                    <div>
+                        <h4 class="font-sinhala text-sm font-bold text-white">🐻 LOKU යකාගෙන් බේරෙමු!</h4>
+                        <p class="font-sinhala text-[11px] text-rosegold-200/75">YOSHI Jungle Run</p>
+                    </div>
+                    <span class="text-2xl">🌿</span>
+                </button>
+                <button onclick="openSimpleGame('rakusa')" class="glass-card glass-card-hover rounded-2xl p-4 text-left border border-rose-400/30 flex items-center justify-between gap-2">
+                    <div>
+                        <h4 class="font-sinhala text-sm font-bold text-white">👹 PIPPI ISHARA</h4>
+                        <p class="font-sinhala text-[11px] text-rosegold-200/75">මත්පැන් රකුසා</p>
+                    </div>
+                    <span class="text-2xl">⚔️</span>
+                </button>
+                <button onclick="openSimpleGame('dream')" class="glass-card glass-card-hover rounded-2xl p-4 text-left border border-orange-400/30 flex items-center justify-between gap-2">
+                    <div>
+                        <h4 class="font-sinhala text-sm font-bold text-white">🌅 DREAM මාලිගාවට</h4>
+                        <p class="font-sinhala text-[11px] text-rosegold-200/75">ISHARA යකා</p>
+                    </div>
+                    <span class="text-2xl">🏰</span>
+                </button>
+                <button onclick="openSimpleGame('save')" class="glass-card glass-card-hover rounded-2xl p-4 text-left border border-pink-400/30 flex items-center justify-between gap-2">
+                    <div>
+                        <h4 class="font-sinhala text-sm font-bold text-white">💖 Save Yoshi</h4>
+                        <p class="font-sinhala text-[11px] text-rosegold-200/75">හදවත් 10ක්</p>
+                    </div>
+                    <span class="text-2xl">💝</span>
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center pt-4 pb-6 border-t border-rosegold-300/15">
+            <p class="text-xs tracking-[0.18em] text-rosegold-300/75 font-medium">MODYZZZ • MADE BY YOSHI</p>
+            <p class="text-[11px] text-rosegold-300/45 mt-1.5 font-sinhala">Yoshitha Nithun ❤️ Ruwanthika Madumali • Since 2026 / 08 / 01</p>
+        </footer>
+    </main>
+
+    <!-- Full Screen Archery Overlay -->
+    <div id="archeryOverlay" class="fixed inset-0 z-[150] hidden flex-col bg-[#0c050d] text-white">
+        <div class="flex items-center justify-between px-4 py-3 bg-black/50 border-b border-rosegold-300/20">
+            <div>
+                <h4 class="font-sinhala font-bold text-sm text-amber-300">🔫 යක්කු 4 දෙනාට වෙඩි තියමු!</h4>
+                <p id="archeryHud" class="text-xs text-rosegold-200">Score: 0 | Ammo: ∞ | DMG: 40</p>
+            </div>
+            <button onclick="closeArcheryGame()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs">✕ Exit</button>
+        </div>
+        <div id="archerySelect" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <h3 class="font-sinhala text-xl font-bold mb-5">කුමාරයා හෝ කුමාරිය තෝරාගන්න</h3>
+            <div class="flex gap-4">
+                <button onclick="startArcheryBattle('prince')" class="glass-card px-6 py-5 rounded-3xl border border-amber-300/40 flex flex-col items-center gap-2">
+                    <span class="text-5xl">🤴🏻</span>
+                    <span class="font-sinhala font-bold text-amber-200">කුමාරයා</span>
+                </button>
+                <button onclick="startArcheryBattle('princess')" class="glass-card px-6 py-5 rounded-3xl border border-pink-300/40 flex flex-col items-center gap-2">
+                    <span class="text-5xl">👸🏻</span>
+                    <span class="font-sinhala font-bold text-pink-200">කුමාරිය</span>
+                </button>
+            </div>
+        </div>
+        <div id="archeryArena" class="hidden flex-1 relative flex-col items-center justify-between p-5 overflow-hidden">
+            <!-- Flying Bullet Effect -->
+            <div id="flyingArrowEl" class="hidden fixed left-1/2 bottom-28 z-30 text-2xl pointer-events-none select-none">🔸</div>
+
+            <!-- Descending Demon Lane -->
+            <div id="demonLane" class="w-full flex-1 relative flex justify-center">
+                <div id="demonMover" onclick="shootDemon()" class="absolute top-2 left-1/2 -translate-x-1/2 cursor-pointer flex flex-col items-center active:scale-90 transition-transform duration-75 select-none">
+                    <span id="demonBadge" class="inline-block px-3 py-0.5 rounded-full bg-rose-600/35 text-[11px] font-bold mb-1">1 / 4</span>
+                    <div class="relative flex flex-col items-center">
+                        <div id="demonHitFlash" class="hidden absolute -top-3 text-4xl pointer-events-none z-20 animate-ping">💥🔥</div>
+                        <div id="demonSprite" class="text-6xl sm:text-7xl animate-pulse">👹</div>
+                        <div id="demonDeathStamp" class="hidden absolute -top-2 text-4xl font-black text-amber-300 drop-shadow-[0_0_20px_rgba(255,0,80,0.95)] pointer-events-none">💀💥</div>
+                    </div>
+                    <p id="demonName" class="font-display text-lg sm:text-xl font-bold text-rose-300 mt-1 whitespace-nowrap">PIPPI ISHARA</p>
+                    <div class="w-36 h-2.5 bg-white/15 rounded-full overflow-hidden mt-1 border border-rose-400/30">
+                        <div id="demonHpBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 w-full transition-all duration-200"></div>
+                    </div>
+                    <span id="demonHpText" class="text-[11px] font-bold text-amber-300 mt-0.5">HP: 100 / 100</span>
+                    <p id="demonStatusText" class="font-sinhala text-[11px] text-amber-200 mt-0.5 whitespace-nowrap">Tap to shoot! (-40 HP)</p>
+                </div>
+            </div>
+
+            <!-- Player + Gun -->
+            <button type="button" onclick="shootDemon()" class="text-center mb-2 z-20 flex flex-col items-center active:scale-95 transition">
+                <div class="flex items-center gap-1">
+                    <span id="playerAvatar" class="text-5xl">🤴🏻</span>
+                    <span class="text-4xl -ml-2">🔫</span>
+                </div>
+                <p class="text-xs text-rosegold-300 mt-1 font-sinhala">කුමාරයා ගාවට එන්න කලින් වෙඩි තියන්න!</p>
+            </button>
+        </div>
+        <div id="archeryResult" class="hidden flex-1 flex-col items-center justify-center p-6 text-center">
+            <span class="text-5xl mb-3">🏆</span>
+            <p id="archeryFinalScore" class="text-base text-amber-300 font-bold mb-4"></p>
+            <div id="archeryLeaderboard" class="glass-card w-full max-w-xs rounded-2xl p-4 mb-5 space-y-2 text-sm"></div>
+            <button onclick="closeArcheryGame()" class="px-6 py-2.5 rounded-full bg-amber-500 text-black font-bold text-sm">Close</button>
+        </div>
+    </div>
+
+    <!-- Simple Mini-Game Overlay -->
+    <div id="miniGameOverlay" class="fixed inset-0 z-[150] hidden flex-col bg-[#0c050d] text-white">
+        <div class="flex items-center justify-between px-4 py-3 bg-black/50 border-b border-rosegold-300/20">
+            <h4 id="miniGameTitle" class="font-sinhala font-bold text-sm text-rosegold-300">Game</h4>
+            <button onclick="closeSimpleGame()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs">✕ Exit</button>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <div id="miniGameIcon" class="text-7xl mb-4 animate-bounce">💖</div>
+            <p id="miniGameScore" class="text-xl font-bold text-amber-300 mb-2">Score: 0 / 10</p>
+            <p id="miniGameDesc" class="font-sinhala text-xs text-rosegold-200 mb-6"></p>
+            <button onclick="tapSimpleGame()" class="px-8 py-4 rounded-full bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white font-bold">TAP!</button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Memory Modal -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="glass-card w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 border border-rosegold-300/25 max-h-[90vh] overflow-y-auto fade-in-up">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modalTitle" class="font-display text-xl text-white">Add a New Memory</h3>
+                <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-rosegold-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="memoryForm" class="space-y-4">
+                <input type="hidden" id="editMemoryId">
+                <div>
+                    <label for="memoryTitle" class="block text-xs text-rosegold-300 mb-1">Title</label>
+                    <input id="memoryTitle" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-black/35 border border-rosegold-300/20 text-white text-sm">
+                </div>
+                <div>
+                    <label for="memoryDate" class="block text-xs text-rosegold-300 mb-1">Date</label>
+                    <input id="memoryDate" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-black/35 border border-rosegold-300/20 text-white text-sm">
+                </div>
+                <div>
+                    <label for="memoryCaption" class="block text-xs text-rosegold-300 mb-1">Caption</label>
+                    <textarea id="memoryCaption" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-black/35 border border-rosegold-300/20 text-white text-sm font-sinhala"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" id="cancelModalBtn" class="flex-1 py-3 rounded-xl bg-white/10 text-rosegold-200 text-sm">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white text-sm font-medium">Save Memory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Letter Modal -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 border border-rosegold-300/25 fade-in-up">
+            <h3 class="font-display text-xl text-white mb-3">Edit Love Letter</h3>
+            <textarea id="letterTextarea" rows="7" class="w-full px-4 py-3 rounded-xl bg-black/35 border border-rosegold-300/20 text-white text-sm font-sinhala mb-4"></textarea>
+            <div class="flex gap-3">
+                <button id="cancelLetterEditBtn" class="flex-1 py-2.5 rounded-xl bg-white/10 text-rosegold-200 text-sm">Cancel</button>
+                <button id="saveLetterBtn" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rosegold-600 to-rosegold-500 text-white text-sm font-medium">Save Letter</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MEMORIES_KEY = 'modyzzz_memories_v3';
+        const LETTER_KEY = 'modyzzz_letter_v2';
+        const DEFAULT_MEMORIES = [
+            {
+                id: 'mem-1',
+                title: '01. අපි හම්බුන / යාලු උනු දවස',
+                date: '2026-08-01',
+                tag: 'First Spark',
+                caption: '2026 / 08 / 01 — Yoshitha Nithun සහ Ruwanthika Madumali ගේ ලස්සනම ආදර කතාව පටන් ගත්ත දවස. ඔයාගේ පළමු හිනාවෙන්ම මගේ ලෝකය වෙනස් වුණා. ❤️',
+                gradient: 'from-rose-900/80 via-fuchsia-900/60 to-velvet-800'
+            },
+            {
+                id: 'mem-2',
+                title: '02. පැය ගණන් කතා කරපු රාත්‍රීන්',
+                date: '2026-08-24',
+                tag: 'Late Night Talks',
+                caption: 'නින්ද යන්නෙත් නැතුව, විහිළු කර කර, හීන මව මව එකට කතා කරපු ඒ හැම මොහොතක්ම මගේ හදවතේ සදාකාලිකව තියෙනවා. 🌙✨',
+                gradient: 'from-indigo-900/75 via-purple-900/60 to-velvet-800'
+            },
+            {
+                id: 'mem-3',
+                title: '03. පළමු මාසය • 1 Month Together',
+                date: '2026-09-01',
+                tag: '1 Month',
+                caption: 'මාසයක් ගෙවුණු හැටිවත් දැනුණේ නෑ. ඔයාගේ care එකයි, ආදරෙයි නිසා හැම දවසක්ම අලුත් උත්සවයක් වගේ වුණා. 🌹',
+                gradient: 'from-pink-900/75 via-rose-900/60 to-velvet-800'
+            },
+            {
+                id: 'mem-4',
+                title: '04. පුංචි රණ්ඩු සහ ලොකු ආදරය',
+                date: '2026-10-18',
+                tag: 'Unbreakable Bond',
+                caption: 'කොච්චර තරහ ගියත්, අන්තිමට එකිනෙකා නැතුව ඉන්න බැරි බව තේරුණු දවස්. අපේ ආදරේ තවත් ශක්තිමත් වුණේ එහෙමයි. 💞',
+                gradient: 'from-amber-900/60 via-rose-900/65 to-velvet-800'
+            },
+            {
+                id: 'mem-5',
+                title: '05. අපේ ලස්සනම සිනහවන්',
+                date: '2026-11-22',
+                tag: 'Sweetest Days',
+                caption: 'ඔයාගේ හිනාව දැක්කම හැම මහන්සියක්ම අමතක වෙනවා. Ruwanthika, ඔයා තමයි මගේ ලොකුම සතුට. 😊💖',
+                gradient: 'from-fuchsia-900/70 via-rose-800/55 to-velvet-800'
+            },
+            {
+                id: 'mem-6',
+                title: '06. මාස 05 නිමේශයක් • 2027 New Year',
+                date: '2026-12-31',
+                tag: '5 Months & Beyond',
+                caption: 'අද රෑ අලුත් අවුරුද්ද පටන් ගන්නෙත් අපේ ආදරේට මාස 5ක් සම්පූර්ණ වෙන ගමන්මයි. Happy New Year & Forever Yours! 🎉✨',
+                gradient: 'from-purple-900/75 via-rosegold-600/45 to-velvet-800'
+            }
+        ];
+        const DEFAULT_LETTER = `ආදරණීය Ruwanthika Madumali වෙත,\n\n2026 / 08 / 01 දා අපි දෙන්නගේ කතාව පටන් අරගෙන අදට මාස 05ක් සම්පූර්ණ වෙනවා. Happy 5 Months & Happy New Year, My Love! ❤️\n\n— Yoshitha Nithun (Yoshi)`;
+
+        let memories = [];
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-[-10px]', 'pointer-events-none');
+            setTimeout(() => toast.classList.add('opacity-0', 'translate-y-[-10px]', 'pointer-events-none'), 2500);
+        }
+        function fireCelebration() {
+            if (typeof confetti !== 'function') return;
+            confetti({ particleCount: 60, spread: 75, origin: { y: 0.65 } });
+        }
+        function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+
+        function initFloatingHearts() {
+            const c = document.getElementById('heartsContainer');
+            c.innerHTML = '';
+            for (let i = 0; i < 16; i++) {
+                const h = document.createElement('i');
+                h.className = 'fa-solid fa-heart heart-particle';
+                h.style.fontSize = (12 + Math.random() * 18) + 'px';
+                h.style.left = (Math.random() * 100) + '%';
+                h.style.animationDuration = (8 + Math.random() * 10) + 's';
+                h.style.animationDelay = (Math.random() * 8) + 's';
+                c.appendChild(h);
+            }
+        }
+
+        function updateCounters() {
+            const start = new Date('2026-08-01T00:00:00+05:30').getTime();
+            const diffLove = Math.max(0, Date.now() - start);
+            document.getElementById('loveDays').textContent = String(Math.floor(diffLove / 86400000)).padStart(2, '0');
+            document.getElementById('loveHours').textContent = String(Math.floor((diffLove / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('loveMinutes').textContent = String(Math.floor((diffLove / 60000) % 60)).padStart(2, '0');
+            document.getElementById('loveSeconds').textContent = String(Math.floor((diffLove / 1000) % 60)).padStart(2, '0');
+
+            const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+            const diffCd = Math.max(0, target - Date.now());
+            document.getElementById('cdDays').textContent = String(Math.floor(diffCd / 86400000)).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(Math.floor((diffCd / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('cdMinutes').textContent = String(Math.floor((diffCd / 60000) % 60)).padStart(2, '0');
+            document.getElementById('cdSeconds').textContent = String(Math.floor((diffCd / 1000) % 60)).padStart(2, '0');
+        }
+
+        function loadMemories() {
+            try { memories = JSON.parse(localStorage.getItem(MEMORIES_KEY) || 'null') || [...DEFAULT_MEMORIES]; } catch { memories = [...DEFAULT_MEMORIES]; }
+            renderMemories();
+        }
+        function renderMemories() {
+            const box = document.getElementById('memoriesContainer');
+            box.innerHTML = '';
+            memories.forEach((m) => {
+                const el = document.createElement('article');
+                el.className = 'relative pl-10 sm:pl-12 fade-in-up';
+                el.innerHTML = `<div class="absolute left-[9px] sm:left-[13px] top-6 w-4 h-4 rounded-full bg-rosegold-500 border-2 border-[#1b0b13] shadow-[0_0_10px_rgba(226,106,139,0.75)]"></div>
+                    <div class="glass-card glass-card-hover rounded-3xl overflow-hidden">
+                        <div class="h-14 bg-gradient-to-r ${m.gradient || 'from-rose-900/75 via-fuchsia-900/55 to-velvet-800'} px-4 sm:px-5 flex items-center justify-between border-b border-rosegold-300/15">
+                            <span class="text-[11px] text-rosegold-200 font-medium tracking-wide"><i class="fa-regular fa-calendar-heart mr-1.5"></i>${escapeHtml(m.date)}</span>
+                            <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-black/30 text-rosegold-200 border border-rosegold-300/20">${escapeHtml(m.tag || 'Memory')}</span>
+                        </div>
+                        <div class="p-4 sm:p-5">
+                            <h4 class="font-sinhala text-base sm:text-lg font-semibold text-white">${escapeHtml(m.title)}</h4>
+                            <p class="font-sinhala text-sm text-rosegold-100/85 mt-1.5 leading-relaxed">${escapeHtml(m.caption)}</p>
+                        </div>
+                    </div>`;
+                box.appendChild(el);
+            });
+        }
+
+        const memoryModal = document.getElementById('memoryModal');
+        function openAddModal() { document.getElementById('memoryForm').reset(); document.getElementById('memoryDate').value = '2026-12-31'; memoryModal.classList.remove('hidden'); memoryModal.classList.add('flex'); }
+        function closeMemoryModal() { memoryModal.classList.add('hidden'); memoryModal.classList.remove('flex'); }
+        document.getElementById('openAddModalBtn').onclick = openAddModal;
+        document.getElementById('openAddModalHeaderBtn').onclick = openAddModal;
+        document.getElementById('closeModalBtn').onclick = closeMemoryModal;
+        document.getElementById('cancelModalBtn').onclick = closeMemoryModal;
+        document.getElementById('memoryForm').onsubmit = (e) => {
+            e.preventDefault();
+            memories.push({
+                id: 'mem-' + Date.now(),
+                title: `0${memories.length + 1}. ${document.getElementById('memoryTitle').value.trim()}`,
+                date: document.getElementById('memoryDate').value,
+                tag: 'New Moment',
+                caption: document.getElementById('memoryCaption').value.trim(),
+                gradient: 'from-rose-900/75 via-rosegold-600/40 to-velvet-800'
+            });
+            localStorage.setItem(MEMORIES_KEY, JSON.stringify(memories));
+            renderMemories(); closeMemoryModal(); fireCelebration(); showToast('Memory added! ❤️');
+        };
+
+        const letterText = localStorage.getItem(LETTER_KEY) || DEFAULT_LETTER;
+        document.getElementById('letterDisplayText').textContent = letterText;
+        document.getElementById('letterTextarea').value = letterText;
+        document.getElementById('letterClosedView').onclick = () => { document.getElementById('letterClosedView').classList.add('hidden'); document.getElementById('letterOpenView').classList.remove('hidden'); fireCelebration(); };
+        document.getElementById('closeLetterBtn').onclick = (e) => { e.stopPropagation(); document.getElementById('letterOpenView').classList.add('hidden'); document.getElementById('letterClosedView').classList.remove('hidden'); };
+        const letterModal = document.getElementById('letterModal');
+        document.getElementById('editLetterBtn').onclick = (e) => { e.stopPropagation(); letterModal.classList.remove('hidden'); letterModal.classList.add('flex'); };
+        document.getElementById('cancelLetterEditBtn').onclick = () => { letterModal.classList.add('hidden'); letterModal.classList.remove('flex'); };
+        document.getElementById('saveLetterBtn').onclick = () => {
+            const val = document.getElementById('letterTextarea').value.trim();
+            if (!val) return;
+            localStorage.setItem(LETTER_KEY, val);
+            document.getElementById('letterDisplayText').textContent = val;
+            letterModal.classList.add('hidden'); letterModal.classList.remove('flex');
+            showToast('Letter saved! ❤️');
+        };
+
+        document.getElementById('openStoryBtn').onclick = () => {
+            fireCelebration();
+            document.getElementById('splashScreen').classList.add('fade-out');
+            setTimeout(() => { document.getElementById('splashScreen').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); }, 550);
+        };
+        document.getElementById('burstBtn').onclick = fireCelebration;
+        document.getElementById('celebrateHeaderBtn').onclick = fireCelebration;
+
+        const DEMONS = ['PIPPI ISHARA', 'INNA POSHARA', 'LONNA POKU', 'NANDAGE PUTHA'];
+        let demonIdx = 0, archeryScore = 0, archeryPlayerName = 'කුමාරයා', miniScore = 0;
+        let demonHp = 100, demonDescentY = 0, demonDescentTimer = null, demonRoundLocked = false;
+        const MINI_CONFIG = {
+            loku: { title: '🐻 LOKU යකාගෙන් බේරෙමු!', icon: '🌿', desc: 'සුදු මල් 10ක් එකතු කරන්න!' },
+            rakusa: { title: '👹 PIPPI ISHARA', icon: '⚔️', desc: 'මත්පැන් රකුසාගෙන් බේරෙන්න!' },
+            dream: { title: '🌅 DREAM මාලිගාවට', icon: '🏰', desc: 'ISHARA යකාගෙන් බේරිලා දුවන්න!' },
+            save: { title: '💖 Save Yoshi', icon: '💝', desc: 'හදවත් 10ක් එකතු කරන්න!' }
+        };
+        window.openArcheryGame = function() {
+            stopDemonDescent();
+            demonIdx = 0; archeryScore = 0; demonHp = 100; demonDescentY = 0; demonRoundLocked = false;
+            document.getElementById('archeryOverlay').classList.remove('hidden'); document.getElementById('archeryOverlay').classList.add('flex');
+            document.getElementById('archerySelect').classList.remove('hidden'); document.getElementById('archeryArena').classList.add('hidden'); document.getElementById('archeryResult').classList.add('hidden');
+            document.getElementById('archeryHud').textContent = 'Score: 0 | Ammo: ∞ | DMG: 40';
+        };
+        window.closeArcheryGame = function() {
+            stopDemonDescent();
+            document.getElementById('archeryOverlay').classList.add('hidden'); document.getElementById('archeryOverlay').classList.remove('flex');
+        };
+        function stopDemonDescent() {
+            if (demonDescentTimer) {
+                clearInterval(demonDescentTimer);
+                demonDescentTimer = null;
+            }
+        }
+        window.startArcheryBattle = function(type) {
+            archeryPlayerName = type === 'princess' ? 'කුමාරිය' : 'කුමාරයා';
+            document.getElementById('playerAvatar').textContent = type === 'princess' ? '👸🏻' : '🤴🏻';
+            document.getElementById('archerySelect').classList.add('hidden'); document.getElementById('archeryArena').classList.remove('hidden'); document.getElementById('archeryArena').classList.add('flex');
+            resetDemonVisual(0);
+        };
+        function resetDemonVisual(idx) {
+            stopDemonDescent();
+            demonHp = 100;
+            demonDescentY = 0;
+            demonRoundLocked = false;
+
+            const mover = document.getElementById('demonMover');
+            const sprite = document.getElementById('demonSprite');
+            const stamp = document.getElementById('demonDeathStamp');
+            const hpBar = document.getElementById('demonHpBar');
+            const hpText = document.getElementById('demonHpText');
+            const status = document.getElementById('demonStatusText');
+
+            mover.style.top = '8px';
+            sprite.textContent = '👹';
+            sprite.classList.remove('demon-death-anim');
+            sprite.classList.add('animate-pulse');
+            stamp.classList.add('hidden');
+            hpBar.style.width = '100%';
+            hpText.textContent = 'HP: 100 / 100';
+            document.getElementById('demonBadge').textContent = `${idx + 1} / 4`;
+            document.getElementById('demonName').textContent = DEMONS[idx];
+            status.textContent = 'Tap to shoot! (-40 HP)';
+
+            // Descend from top toward the prince/princess
+            demonDescentTimer = setInterval(() => {
+                if (demonRoundLocked) return;
+                const lane = document.getElementById('demonLane');
+                const maxDrop = Math.max(150, (lane ? lane.clientHeight : 340) - 165);
+                demonDescentY += 5.5 + idx * 1.1;
+                mover.style.top = `${Math.min(maxDrop, demonDescentY)}px`;
+
+                if (demonDescentY >= maxDrop) {
+                    stopDemonDescent();
+                    demonRoundLocked = true;
+                    status.textContent = `⚠️ ${DEMONS[idx]} ${archeryPlayerName} ගාවට ආවා! Next...`;
+                    showToast(`${DEMONS[idx]} reached ${archeryPlayerName}!`);
+                    setTimeout(() => {
+                        demonIdx++;
+                        if (demonIdx >= DEMONS.length) {
+                            finishArcheryBattle();
+                        } else {
+                            resetDemonVisual(demonIdx);
+                        }
+                    }, 900);
+                }
+            }, 90);
+        }
+        function finishArcheryBattle() {
+            stopDemonDescent();
+            document.getElementById('archeryArena').classList.add('hidden');
+            document.getElementById('archeryResult').classList.remove('hidden');
+            document.getElementById('archeryResult').classList.add('flex');
+            document.getElementById('archeryFinalScore').textContent = `${archeryPlayerName} • Score: ${archeryScore} / 100`;
+            let scores = []; try { scores = JSON.parse(localStorage.getItem('modyzzz_archery_scores') || '[]'); } catch {}
+            scores.push({ name: archeryPlayerName, score: archeryScore }); scores.sort((a, b) => b.score - a.score); scores = scores.slice(0, 3);
+            try { localStorage.setItem('modyzzz_archery_scores', JSON.stringify(scores)); } catch {}
+            document.getElementById('archeryLeaderboard').innerHTML = scores.map((s, i) => `<div class="flex justify-between"><span>${i + 1}. ${escapeHtml(s.name)}</span><span class="font-bold text-amber-300">${s.score}</span></div>`).join('');
+        }
+        window.shootDemon = function() {
+            if (demonRoundLocked || demonIdx >= DEMONS.length) return;
+
+            const bulletEl = document.getElementById('flyingArrowEl');
+            const sprite = document.getElementById('demonSprite');
+            const hitFlash = document.getElementById('demonHitFlash');
+            const stamp = document.getElementById('demonDeathStamp');
+            const hpBar = document.getElementById('demonHpBar');
+            const hpText = document.getElementById('demonHpText');
+            const status = document.getElementById('demonStatusText');
+
+            bulletEl.classList.remove('hidden', 'bullet-fly-anim');
+            void bulletEl.offsetWidth;
+            bulletEl.classList.add('bullet-fly-anim');
+
+            demonHp = Math.max(0, demonHp - 40);
+            hpBar.style.width = `${demonHp}%`;
+            hpText.textContent = `HP: ${demonHp} / 100`;
+
+            hitFlash.classList.remove('hidden');
+            sprite.classList.remove('animate-pulse', 'demon-hit-anim');
+            void sprite.offsetWidth;
+            sprite.classList.add('demon-hit-anim');
+
+            setTimeout(() => {
+                hitFlash.classList.add('hidden');
+                bulletEl.classList.add('hidden');
+            }, 220);
+
+            if (demonHp <= 0) {
+                demonRoundLocked = true;
+                stopDemonDescent();
+                archeryScore += 25;
+                fireCelebration();
+                document.getElementById('archeryHud').textContent = `Score: ${archeryScore} | Ammo: ∞ | DMG: 40`;
+                status.textContent = `💥 ${DEMONS[demonIdx]} මැරුණා! (+25)`;
+
+                setTimeout(() => {
+                    sprite.classList.remove('demon-hit-anim');
+                    void sprite.offsetWidth;
+                    sprite.classList.add('demon-death-anim');
+                    stamp.classList.remove('hidden');
+                }, 140);
+
+                setTimeout(() => {
+                    demonIdx++;
+                    if (demonIdx >= DEMONS.length) {
+                        finishArcheryBattle();
+                    } else {
+                        resetDemonVisual(demonIdx);
+                    }
+                }, 760);
+            } else {
+                status.textContent = `🔫 Hit! -40 HP (Remaining: ${demonHp})`;
+            }
+        };
+        window.openSimpleGame = function(key) {
+            const cfg = MINI_CONFIG[key]; if (!cfg) return; miniScore = 0;
+            document.getElementById('miniGameTitle').textContent = cfg.title; document.getElementById('miniGameIcon').textContent = cfg.icon;
+            document.getElementById('miniGameDesc').textContent = cfg.desc; document.getElementById('miniGameScore').textContent = 'Score: 0 / 10';
+            document.getElementById('miniGameOverlay').classList.remove('hidden'); document.getElementById('miniGameOverlay').classList.add('flex');
+        };
+        window.closeSimpleGame = function() { document.getElementById('miniGameOverlay').classList.add('hidden'); document.getElementById('miniGameOverlay').classList.remove('flex'); };
+        window.tapSimpleGame = function() {
+            if (miniScore >= 10) return; miniScore++;
+            document.getElementById('miniGameScore').textContent = `Score: ${miniScore} / 10`;
+            if (miniScore === 10) { fireCelebration(); showToast('You Won! 🎉'); }
+        };
+
+        window.onload = function() {
+            initFloatingHearts(); loadMemories(); updateCounters(); setInterval(updateCounters, 1000);
+            const yoshiIntro = document.getElementById('yoshiIntro'), yoshiBar = document.getElementById('yoshiIntroBar');
+            const nyIntro = document.getElementById('newYearIntro'), nyBar = document.getElementById('newYearIntroBar');
+            const touchStage = document.getElementById('touchHeartStage');
+            const touchBtn = document.getElementById('touchHeartBtn');
+            const touchPromptBox = document.getElementById('touchPromptBox');
+            const burstWrap = document.getElementById('burstHeartWrap');
+            const burstIcon = document.getElementById('burstHeartIcon');
+            const dialogueBox = document.getElementById('dialogueSequenceBox');
+            const dialogueLine = document.getElementById('dialogueLineText');
+            const loveYouLine = document.getElementById('loveYouHalakiiText');
+
+            let introTimers = [];
+            let sequenceStarted = false;
+
+            function showTouchHeartStage() {
+                if (!touchStage || touchStage.dataset.done === '1') return;
+                touchStage.classList.remove('hidden');
+                touchStage.classList.add('flex');
+                requestAnimationFrame(() => touchStage.classList.remove('opacity-0'));
+            }
+
+            function finishToMainMenu() {
+                if (!touchStage) return;
+                touchStage.dataset.done = '1';
+                touchStage.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => { touchStage.style.display = 'none'; }, 650);
+                fireCelebration();
+            }
+
+            window.skipAllIntros = () => {
+                introTimers.forEach(clearTimeout);
+                introTimers = [];
+                if (yoshiIntro) yoshiIntro.style.display = 'none';
+                if (nyIntro) nyIntro.style.display = 'none';
+                showTouchHeartStage();
+            };
+
+            if (touchBtn) {
+                touchBtn.addEventListener('click', () => {
+                    if (sequenceStarted) return;
+                    sequenceStarted = true;
+
+                    touchPromptBox.classList.add('hidden');
+                    burstWrap.classList.remove('hidden');
+                    burstWrap.classList.add('flex');
+                    burstIcon.classList.remove('heart-burst-anim');
+                    void burstIcon.offsetWidth;
+                    burstIcon.classList.add('heart-burst-anim');
+                    fireCelebration();
+
+                    introTimers.push(setTimeout(() => {
+                        burstWrap.classList.add('hidden');
+                        burstWrap.classList.remove('flex');
+                        dialogueBox.classList.remove('hidden');
+                        dialogueBox.classList.add('flex');
+
+                        dialogueLine.textContent = 'ආ. මෝඩි. කෝමද. ඉතිම්. අලේ. අලේ. මෝඩ. කම. දුප්. දුප්.';
+                        requestAnimationFrame(() => {
+                            dialogueLine.classList.remove('opacity-0', 'translate-y-3');
+                        });
+                    }, 850));
+
+                    introTimers.push(setTimeout(() => {
+                        dialogueLine.classList.add('opacity-0', 'translate-y-3');
+                        setTimeout(() => {
+                            dialogueLine.textContent = 'හලි. හලි. මන්. ආදරෙයි නේ. කෝ. හිනා වෙනූ. සුට්ටක්.';
+                            dialogueLine.classList.remove('opacity-0', 'translate-y-3');
+                        }, 350);
+                    }, 3400));
+
+                    introTimers.push(setTimeout(() => {
+                        dialogueLine.classList.add('opacity-0', 'translate-y-3');
+                        setTimeout(() => {
+                            dialogueLine.classList.add('hidden');
+                            loveYouLine.classList.remove('hidden');
+                            fireCelebration();
+                        }, 350);
+                    }, 6100));
+
+                    introTimers.push(setTimeout(() => {
+                        finishToMainMenu();
+                    }, 8800));
+                });
+            }
+
+            requestAnimationFrame(() => { yoshiBar.style.width = '100%'; });
+            introTimers.push(setTimeout(() => {
+                yoshiIntro.classList.add('opacity-0', 'pointer-events-none');
+                introTimers.push(setTimeout(() => {
+                    yoshiIntro.style.display = 'none';
+                    nyIntro.classList.remove('hidden'); nyIntro.classList.add('flex');
+                    requestAnimationFrame(() => { nyIntro.classList.remove('opacity-0'); nyBar.style.width = '100%'; });
+                    fireCelebration();
+                    introTimers.push(setTimeout(() => {
+                        nyIntro.classList.add('opacity-0', 'pointer-events-none');
+                        introTimers.push(setTimeout(() => {
+                            nyIntro.style.display = 'none';
+                            showTouchHeartStage();
+                        }, 700));
+                    }, 5000));
+                }, 700));
+            }, 10000));
+        };
+    </script>
+</body>
+</html>
